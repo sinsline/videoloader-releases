@@ -7,8 +7,14 @@
 <meta name="description" content="VideoLoader: скачивайте видео и музыку с YouTube, VK, Instagram, TikTok и 1000+ сайтов. Медиатека, встроенный плеер и расширение для Chrome и Edge. Ранний доступ — сейчас бесплатно.">
 <meta property="og:title" content="VideoLoader — скачивание видео и музыки для Windows">
 <meta property="og:description" content="YouTube и 1000+ сайтов, качество до 4K, MP3, медиатека, плеер и расширение для браузера. Ранний доступ — сейчас бесплатно.">
-<meta property="og:image" content="https://sinsline.github.io/videoloader-releases/img/poster.jpg">
+<meta property="og:image" content="https://sinsline.github.io/videoloader-releases/img/ru/poster.jpg">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<link rel="canonical" href="https://sinsline.github.io/videoloader-releases/">
+<link rel="alternate" hreflang="ru" href="https://sinsline.github.io/videoloader-releases/">
+<link rel="alternate" hreflang="de" href="https://sinsline.github.io/videoloader-releases/de/">
+<link rel="alternate" hreflang="en" href="https://sinsline.github.io/videoloader-releases/en/">
+<link rel="alternate" hreflang="x-default" href="https://sinsline.github.io/videoloader-releases/">
 <link rel="icon" type="image/png" href="img/icon.png">
 <style>
   :root {
@@ -176,9 +182,19 @@
   footer { border-top: 1px solid var(--line); padding: 30px 0 40px; color: var(--muted); font-size: 14px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
 
+  /* Языки */
+  .langs { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: rgba(255,255,255,.06); border: 1px solid var(--line); }
+  .langs a { color: var(--muted); font-size: 13px; font-weight: 600; padding: 4px 9px; border-radius: 7px; }
+  .langs a:hover { color: var(--text); text-decoration: none; }
+  .langs a.on { background: var(--blue); color: #fff; }
+  .suggest { display: none; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; padding: 9px 16px; background: #151d40; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .suggest.show { display: flex; }
+  .suggest a.go { font-weight: 600; }
+  .suggest button { background: none; border: 0; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; padding: 0 4px; }
+
   @media (max-width: 900px) {
     nav { display: none; }
-    .bar .btn { margin-left: auto; }
+    .langs { margin-left: auto; }
     .hero-grid, .feature, .plans, .install { grid-template-columns: 1fr; }
     .feature { gap: 26px; margin-bottom: 64px; }
     .feature.flip .text { order: 0; }
@@ -193,6 +209,8 @@
 </head>
 <body>
 
+<div class="suggest" id="suggest"><span id="suggestText"></span><a class="go" id="suggestGo" href="#"></a><button type="button" id="suggestClose" aria-label="×">×</button></div>
+
 <div class="notice">
   <b>Ранний доступ.</b> Первая версия VideoLoader сейчас бесплатна — это временно, пока идут предпродажи.
 </div>
@@ -206,6 +224,7 @@
       <a href="#install">Установка</a>
       <a href="#faq">Вопросы</a>
     </nav>
+    <div class="langs"><a href="./" data-lang="ru" hreflang="ru" class="on" aria-current="page">RU</a><a href="de/" data-lang="de" hreflang="de">DE</a><a href="en/" data-lang="en" hreflang="en">EN</a></div>
     <a class="btn small" href="#install">Скачать</a>
   </div>
 </header>
@@ -229,7 +248,7 @@
       <div class="meta">Windows 10 и 11 (64-бит) · <span class="js-ver">версия 1.3.3</span> · <span class="js-size">167 МБ</span> · без регистрации</div>
     </div>
     <div class="video">
-      <video src="img/promo.mp4" poster="img/poster.jpg" controls preload="metadata" playsinline></video>
+      <video src="img/promo-ru.mp4" poster="img/ru/poster.jpg" controls preload="metadata" playsinline></video>
     </div>
   </div>
   <div class="wrap">
@@ -260,7 +279,7 @@
           <li>Скопировали ссылку в браузере — программа сама предложит её скачать</li>
         </ul>
       </div>
-      <div class="shot"><img src="img/link.jpg" alt="Карточка видео с выбором качества" loading="lazy"></div>
+      <div class="shot"><img src="img/ru/link.jpg" alt="Карточка видео с выбором качества" loading="lazy"></div>
     </div>
 
     <div class="feature flip">
@@ -274,7 +293,7 @@
           <li>Ограничение скорости, субтитры, прокси</li>
         </ul>
       </div>
-      <div class="shot"><img src="img/downloads.jpg" alt="Список загрузок с прогрессом" loading="lazy"></div>
+      <div class="shot"><img src="img/ru/downloads.jpg" alt="Список загрузок с прогрессом" loading="lazy"></div>
     </div>
 
     <div class="feature">
@@ -283,7 +302,7 @@
         <h3>Поиск прямо в программе</h3>
         <p>Не нужно искать ссылку — напишите название, и программа покажет результаты с YouTube. Наведите на ролик и нажмите «Скачать».</p>
       </div>
-      <div class="shot"><img src="img/search.jpg" alt="Поиск видео в программе" loading="lazy"></div>
+      <div class="shot"><img src="img/ru/search.jpg" alt="Поиск видео в программе" loading="lazy"></div>
     </div>
 
     <div class="feature flip">
@@ -297,7 +316,7 @@
           <li>Свои плейлисты; файлы с компьютера — просто перетащите в окно</li>
         </ul>
       </div>
-      <div class="shot"><img src="img/player.jpg" alt="Встроенный плеер" loading="lazy"></div>
+      <div class="shot"><img src="img/ru/player.jpg" alt="Встроенный плеер" loading="lazy"></div>
     </div>
 
     <div class="feature" id="extension">
@@ -311,7 +330,7 @@
           <li>Связь только внутри вашего компьютера и только с вашего разрешения</li>
         </ul>
       </div>
-      <div class="shot"><img src="img/extension.jpg" alt="Расширение VideoLoader в браузере" loading="lazy"></div>
+      <div class="shot"><img src="img/ru/extension.jpg" alt="Расширение VideoLoader в браузере" loading="lazy"></div>
     </div>
 
     <div class="feature flip">
@@ -320,7 +339,7 @@
         <h3>Всё под себя</h3>
         <p>Светлая и тёмная тема, три языка — русский, немецкий и английский. Новые версии программа скачивает и ставит сама, в один клик.</p>
       </div>
-      <div class="shot"><img src="img/settings.jpg" alt="Настройки программы" loading="lazy"></div>
+      <div class="shot"><img src="img/ru/settings.jpg" alt="Настройки программы" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -538,6 +557,29 @@
       }
     })
     .catch(function () {});
+})();
+
+// Подсказка о версии страницы на языке браузера + запоминание выбора
+(function () {
+  var page = 'ru', pages = {"ru":"./","de":"de/","en":"en/"}, texts = {"ru":{"text":"Эта страница есть на русском языке","go":"Открыть"},"de":{"text":"Diese Seite gibt es auch auf Deutsch","go":"Öffnen"},"en":{"text":"This page is also available in English","go":"Open"}};
+  var KEY = 'vl-lang';
+  document.querySelectorAll('.langs a').forEach(function (a) {
+    a.addEventListener('click', function () { try { localStorage.setItem(KEY, a.dataset.lang); } catch (e) {} });
+  });
+  var chosen = null; try { chosen = localStorage.getItem(KEY); } catch (e) {}
+  if (chosen) return;
+  var want = (navigator.languages || [navigator.language || '']).map(function (l) { return String(l).slice(0, 2).toLowerCase(); })
+    .filter(function (l) { return pages[l]; })[0];
+  if (!want || want === page) return;
+  document.getElementById('suggestText').textContent = texts[want].text;
+  var go = document.getElementById('suggestGo');
+  go.textContent = texts[want].go + ' →'; go.href = pages[want];
+  go.addEventListener('click', function () { try { localStorage.setItem(KEY, want); } catch (e) {} });
+  document.getElementById('suggestClose').addEventListener('click', function () {
+    try { localStorage.setItem(KEY, page); } catch (e) {}
+    document.getElementById('suggest').classList.remove('show');
+  });
+  document.getElementById('suggest').classList.add('show');
 })();
 </script>
 </body>

@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VideoLoader — Videos und Musik herunterladen für Windows</title>
+<meta name="description" content="VideoLoader: Videos und Musik von YouTube, Instagram, TikTok, Vimeo und über 1000 weiteren Websites herunterladen. Mediathek, eingebauter Player und Erweiterung für Chrome und Edge. Early Access — derzeit kostenlos.">
+<meta property="og:title" content="VideoLoader — Videos und Musik herunterladen für Windows">
+<meta property="og:description" content="YouTube und 1000+ Websites, bis 4K, MP3, Mediathek, Player und Browser-Erweiterung. Early Access — derzeit kostenlos.">
+<meta property="og:image" content="https://sinsline.github.io/videoloader-releases/img/de/poster.jpg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<link rel="canonical" href="https://sinsline.github.io/videoloader-releases/de/">
+<link rel="alternate" hreflang="ru" href="https://sinsline.github.io/videoloader-releases/">
+<link rel="alternate" hreflang="de" href="https://sinsline.github.io/videoloader-releases/de/">
+<link rel="alternate" hreflang="en" href="https://sinsline.github.io/videoloader-releases/en/">
+<link rel="alternate" hreflang="x-default" href="https://sinsline.github.io/videoloader-releases/">
+<link rel="icon" type="image/png" href="../img/icon.png">
+<style>
+  :root {
+    --bg: #0a0f24;
+    --bg2: #0f1631;
+    --card: #141c3b;
+    --line: rgba(255,255,255,.09);
+    --text: #eef1fb;
+    --muted: #9aa5c7;
+    --blue: #2f6bff;
+    --blue2: #4d82ff;
+    --cyan: #22b8f0;
+    --ok: #33d17a;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  section, .feature { scroll-margin-top: 72px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img, video { max-width: 100%; display: block; }
+  .wrap { width: min(1160px, 100% - 40px); margin: 0 auto; }
+
+  /* Полоса раннего доступа */
+  .notice {
+    background: linear-gradient(90deg, #1b3fd1, #1593d6);
+    text-align: center; font-size: 15px; padding: 10px 16px;
+  }
+  .notice b { font-weight: 700; }
+
+  /* Шапка */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(10,15,36,.85); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; gap: 28px; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; font-size: 20px; }
+  .logo:hover { text-decoration: none; }
+  .logo img { width: 32px; height: 32px; border-radius: 8px; }
+  nav { display: flex; gap: 22px; margin-left: auto; }
+  nav a { color: var(--muted); font-size: 15px; }
+  nav a:hover { color: var(--text); text-decoration: none; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 14px 26px; border-radius: 12px; font-weight: 600; font-size: 17px;
+    color: #fff; background: var(--blue); border: 1px solid transparent;
+    transition: background .15s, transform .15s; cursor: pointer;
+  }
+  .btn:hover { background: var(--blue2); text-decoration: none; transform: translateY(-1px); }
+  .btn svg { width: 22px; height: 22px; flex: none; }
+  .btn.ghost { background: transparent; border-color: rgba(255,255,255,.22); }
+  .btn.ghost:hover { background: rgba(255,255,255,.06); }
+  .btn.small { padding: 9px 16px; font-size: 15px; border-radius: 10px; }
+
+  /* Первый экран */
+  .hero {
+    position: relative; overflow: hidden; padding: 72px 0 80px;
+    background:
+      radial-gradient(900px 500px at 85% 10%, rgba(47,107,255,.35), transparent 60%),
+      radial-gradient(700px 500px at 0% 100%, rgba(34,184,240,.18), transparent 60%);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+    background: rgba(51,209,122,.12); color: #7ff0ae; border: 1px solid rgba(51,209,122,.35);
+    font-size: 14px; font-weight: 600; margin-bottom: 20px;
+  }
+  .badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+  h1 { font-size: clamp(34px, 4.6vw, 54px); line-height: 1.1; margin: 0 0 20px; letter-spacing: -.02em; }
+  h1 span { background: linear-gradient(90deg, #6f9bff, var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--muted); font-size: 19px; margin: 0 0 32px; max-width: 34em; }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; }
+  .meta { margin-top: 16px; color: var(--muted); font-size: 14px; }
+  .video {
+    border-radius: 14px; overflow: hidden; border: 1px solid var(--line);
+    box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.03);
+    background: #000; aspect-ratio: 16 / 9;
+  }
+  .video video { width: 100%; height: 100%; object-fit: cover; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .chip { padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--line); font-size: 14px; color: #cdd5f0; }
+
+  section { padding: 88px 0; }
+  section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .head { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+  h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -.01em; }
+  .head p { color: var(--muted); font-size: 18px; margin: 0; }
+
+  /* Возможности со скриншотами */
+  .feature { display: grid; grid-template-columns: 1fr 1.35fr; gap: 56px; align-items: center; margin-bottom: 80px; }
+  .feature:last-child { margin-bottom: 0; }
+  .feature.flip .text { order: 2; }
+  .feature .shot { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  .num { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: var(--blue); font-weight: 700; margin-bottom: 16px; }
+  .feature h3 { font-size: 28px; line-height: 1.2; margin: 0 0 14px; }
+  .feature p { color: var(--muted); margin: 0 0 14px; font-size: 17px; }
+  .feature ul { margin: 0; padding: 0; list-style: none; }
+  .feature li { position: relative; padding-left: 28px; margin: 8px 0; }
+  .feature li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 12px; height: 7px; border-left: 2px solid var(--cyan); border-bottom: 2px solid var(--cyan); transform: rotate(-45deg); }
+
+  /* Плитки */
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .tile .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(47,107,255,.16); color: #8fb0ff; margin-bottom: 16px; }
+  .tile .ic svg { width: 24px; height: 24px; }
+  .tile h4 { margin: 0 0 6px; font-size: 18px; }
+  .tile p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* Цены */
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; max-width: 900px; margin: 0 auto; }
+  .plan { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 34px; position: relative; }
+  .plan.main { border-color: rgba(47,107,255,.7); box-shadow: 0 0 0 1px rgba(47,107,255,.4), 0 30px 70px rgba(47,107,255,.18); }
+  .plan .tag { position: absolute; top: -13px; left: 34px; background: var(--ok); color: #05210f; font-weight: 700; font-size: 13px; padding: 4px 12px; border-radius: 999px; }
+  .plan h3 { margin: 0 0 6px; font-size: 22px; }
+  .plan .price { font-size: 46px; font-weight: 700; line-height: 1.1; margin: 14px 0 4px; }
+  .plan .price small { font-size: 17px; color: var(--muted); font-weight: 400; }
+  .plan .note { color: var(--muted); font-size: 15px; margin: 0 0 22px; }
+  .plan ul { list-style: none; padding: 0; margin: 0 0 28px; }
+  .plan li { padding-left: 28px; position: relative; margin: 9px 0; }
+  .plan li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 12px; height: 7px; border-left: 2px solid var(--ok); border-bottom: 2px solid var(--ok); transform: rotate(-45deg); }
+  .plan.soon { opacity: .85; }
+  .plan.soon li::before { border-color: var(--muted); }
+  .plan .btn { width: 100%; }
+  .plan .btn[aria-disabled] { background: rgba(255,255,255,.07); color: var(--muted); cursor: default; transform: none; }
+
+  /* Installation */
+  .install { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 32px; }
+  .box h3 { margin: 0 0 6px; font-size: 22px; display: flex; align-items: center; gap: 12px; }
+  .box h3 svg { width: 28px; height: 28px; color: var(--cyan); }
+  .box > p { color: var(--muted); margin: 0 0 18px; }
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0 0 24px; }
+  ol.steps li { counter-increment: s; position: relative; padding-left: 44px; margin: 14px 0; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 9px; background: rgba(47,107,255,.2); color: #a9c1ff; display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+  code, kbd { background: rgba(255,255,255,.08); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; font-size: 14px; font-family: Consolas, monospace; color: #dfe6ff; }
+  .hint { background: rgba(34,184,240,.08); border: 1px solid rgba(34,184,240,.25); border-radius: 12px; padding: 14px 16px; font-size: 15px; color: #c8e9f8; margin-bottom: 22px; }
+  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+  .mode { border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-size: 14px; color: var(--muted); }
+  .mode b { display: block; color: var(--text); font-size: 15px; margin-bottom: 4px; }
+
+  /* Fragen */
+  .faq { max-width: 820px; margin: 0 auto; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 12px; }
+  summary { cursor: pointer; padding: 18px 22px; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--cyan); font-size: 24px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 0; padding: 0 22px 20px; color: var(--muted); }
+
+  /* Финал */
+  .final { text-align: center; padding: 96px 0;
+    background: radial-gradient(700px 360px at 50% 0%, rgba(47,107,255,.3), transparent 70%); }
+  .final img { width: 84px; height: 84px; margin: 0 auto 24px; border-radius: 20px; }
+  .final p { color: var(--muted); font-size: 18px; margin: 0 0 30px; }
+  .final .cta { justify-content: center; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
+
+  /* Языки */
+  .langs { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: rgba(255,255,255,.06); border: 1px solid var(--line); }
+  .langs a { color: var(--muted); font-size: 13px; font-weight: 600; padding: 4px 9px; border-radius: 7px; }
+  .langs a:hover { color: var(--text); text-decoration: none; }
+  .langs a.on { background: var(--blue); color: #fff; }
+  .suggest { display: none; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; padding: 9px 16px; background: #151d40; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .suggest.show { display: flex; }
+  .suggest a.go { font-weight: 600; }
+  .suggest button { background: none; border: 0; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; padding: 0 4px; }
+
+  @media (max-width: 900px) {
+    nav { display: none; }
+    .langs { margin-left: auto; }
+    .hero-grid, .feature, .plans, .install { grid-template-columns: 1fr; }
+    .feature { gap: 26px; margin-bottom: 64px; }
+    .feature.flip .text { order: 0; }
+    .tiles { grid-template-columns: 1fr 1fr; }
+    section { padding: 64px 0; }
+  }
+  @media (max-width: 560px) {
+    .tiles, .modes { grid-template-columns: 1fr; }
+    .cta .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="suggest" id="suggest"><span id="suggestText"></span><a class="go" id="suggestGo" href="#"></a><button type="button" id="suggestClose" aria-label="×">×</button></div>
+
+<div class="notice">
+  <b>Early Access.</b> Die erste Version von VideoLoader ist derzeit kostenlos — vorübergehend, solange der Vorverkauf läuft.
+</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><img src="../img/icon.png" alt="">VideoLoader</a>
+    <nav>
+      <a href="#features">Funktionen</a>
+      <a href="#price">Preis</a>
+      <a href="#install">Installation</a>
+      <a href="#faq">Fragen</a>
+    </nav>
+    <div class="langs"><a href="../" data-lang="ru" hreflang="ru">RU</a><a href="../de/" data-lang="de" hreflang="de" class="on" aria-current="page">DE</a><a href="../en/" data-lang="en" hreflang="en">EN</a></div>
+    <a class="btn small" href="#install">Herunterladen</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- Первый экран -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="badge"><i></i>Early Access — kostenlos</div>
+      <h1>Videos und Musik herunterladen <span>von YouTube und über 1000 Websites</span></h1>
+      <p class="lead">VideoLoader ist ein Programm für Windows: Link einfügen, Qualität bis 4K oder nur den Ton als MP3 wählen — und die Datei liegt in Ihrer Mediathek. Im eingebauten Player ansehen, Wiedergabelisten anlegen.</p>
+      <div class="cta">
+        <a class="btn js-win" href="https://github.com/sinsline/videoloader-releases/releases/download/v1.3.3/VideoLoader-Setup-1.3.3.exe">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm0 13 7.5 1.1v-7H3v5.9Zm8.4 1.2L21 21V12.6h-9.6v7.1Zm0-15.4v7.2H21V3l-9.6 1.3Z"/></svg>
+          Für Windows herunterladen
+        </a>
+        <a class="btn ghost" href="#extension">Browser-Erweiterung</a>
+      </div>
+      <div class="meta">Windows 10 und 11 (64 Bit) · <span class="js-ver">Version 1.3.3</span> · <span class="js-size">167 MB</span> · ohne Registrierung</div>
+    </div>
+    <div class="video">
+      <video src="../img/promo-de.mp4" poster="../img/de/poster.jpg" controls preload="metadata" playsinline></video>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="chips">
+      <span class="chip">YouTube</span><span class="chip">VK</span><span class="chip">Rutube</span><span class="chip">Instagram</span>
+      <span class="chip">TikTok</span><span class="chip">Vimeo</span><span class="chip">Twitch</span><span class="chip">Dailymotion</span>
+      <span class="chip">SoundCloud</span><span class="chip">und über 1000 weitere</span>
+    </div>
+  </div>
+</div>
+
+<!-- Funktionen -->
+<section id="features" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <h2>Alles für Videos — in einem Programm</h2>
+      <p>Herunterladen, ordnen, ansehen. Ohne Werbung, ohne Konsole und ohne zusätzliche Programme von Hand zu installieren.</p>
+    </div>
+
+    <div class="feature">
+      <div class="text">
+        <div class="num">1</div>
+        <h3>Link einfügen — Qualität wählen</h3>
+        <p>Das Programm zeigt sofort Vorschaubild, Länge und alle verfügbaren Varianten.</p>
+        <ul>
+          <li>Video von 360p bis 4K (2160p), als MP4 oder MKV</li>
+          <li>Nur Ton: MP3 oder M4A</li>
+          <li>Link im Browser kopiert — das Programm bietet den Download von selbst an</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="../img/de/link.jpg" alt="Videokarte mit Qualitätsauswahl" loading="lazy"></div>
+    </div>
+
+    <div class="feature flip">
+      <div class="text">
+        <div class="num">2</div>
+        <h3>Downloads laufen von selbst</h3>
+        <p>Sie sehen Geschwindigkeit, Größe und Restzeit. Pausieren und fortsetzen geht jederzeit — sogar nach einem Neustart des Computers.</p>
+        <ul>
+          <li>Mehrere Links auf einmal und ganze Playlists</li>
+          <li>Kanäle: gewünschte Videos einfach abhaken</li>
+          <li>Geschwindigkeitslimit, Untertitel, Proxy</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="../img/de/downloads.jpg" alt="Downloadliste mit Fortschritt" loading="lazy"></div>
+    </div>
+
+    <div class="feature">
+      <div class="text">
+        <div class="num">3</div>
+        <h3>Suche direkt im Programm</h3>
+        <p>Kein Link nötig — geben Sie den Titel ein, und das Programm zeigt die Ergebnisse von YouTube. Maus auf das Video, „Herunterladen“ klicken.</p>
+      </div>
+      <div class="shot"><img src="../img/de/search.jpg" alt="Videosuche im Programm" loading="lazy"></div>
+    </div>
+
+    <div class="feature flip">
+      <div class="text">
+        <div class="num">4</div>
+        <h3>Mediathek und eingebauter Player</h3>
+        <p>Dateien werden automatisch einsortiert: Clips, Filme, Serien und Musik. Der Player merkt sich, wo Sie aufgehört haben.</p>
+        <ul>
+          <li>MP4, MKV, WEBM, MOV, MP3, FLAC und weitere Formate</li>
+          <li>AVI, WMV, FLV bereitet das Programm selbst zum Abspielen vor</li>
+          <li>Eigene Wiedergabelisten; Dateien vom Computer einfach ins Fenster ziehen</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="../img/de/player.jpg" alt="Eingebauter Player" loading="lazy"></div>
+    </div>
+
+    <div class="feature" id="extension">
+      <div class="text">
+        <div class="num">5</div>
+        <h3>Erweiterung für Chrome und Edge</h3>
+        <p>Ein Video auf einer Website gefunden — zum Beispiel eine Lektion auf einer Lernplattform? Die Erweiterung erkennt es auf der Seite und lädt es mit einem Klick herunter.</p>
+        <ul>
+          <li>Funktioniert eigenständig — auch ohne das Programm</li>
+          <li>Zusammen mit dem Programm — beliebige Größe und 1000+ Websites</li>
+          <li>Verbindung nur innerhalb Ihres Computers und nur mit Ihrer Erlaubnis</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="../img/de/extension.jpg" alt="VideoLoader-Erweiterung im Browser" loading="lazy"></div>
+    </div>
+
+    <div class="feature flip">
+      <div class="text">
+        <div class="num">6</div>
+        <h3>Ganz nach Ihrem Geschmack</h3>
+        <p>Helles und dunkles Design, drei Sprachen — Deutsch, Englisch und Russisch. Neue Versionen lädt und installiert das Programm selbst, mit einem Klick.</p>
+      </div>
+      <div class="shot"><img src="../img/de/settings.jpg" alt="Einstellungen des Programms" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Плитки -->
+<section>
+  <div class="wrap">
+    <div class="head">
+      <h2>Warum VideoLoader</h2>
+    </div>
+    <div class="tiles">
+      <div class="tile">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></div>
+        <h4>Installieren und loslegen</h4>
+        <p>Ein normales Installationsprogramm. Alles für Download und Umwandlung ist schon enthalten — nichts muss nachgeladen werden.</p>
+      </div>
+      <div class="tile">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
+        <h4>Immer aktuell</h4>
+        <p>Websites ändern sich — das Download-Modul aktualisiert sich täglich selbst, das Programm bei jeder neuen Version.</p>
+      </div>
+      <div class="tile">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h4>Ohne Tracking und Werbung</h4>
+        <p>Keine Registrierung, kein Konto. Ihre Dateien und Ihre Mediathek bleiben nur auf Ihrem Computer.</p>
+      </div>
+      <div class="tile">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <h4>Musik separat</h4>
+        <p>Nur den Ton als MP3 mit bis zu 320 kbit/s — für Player, Handy oder Auto. Mit eigenem Musikordner.</p>
+      </div>
+      <div class="tile">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
+        <h4>Playlists und Kanäle</h4>
+        <p>Ganze Sammlungen auf einmal herunterladen — nur das abhaken, was Sie brauchen.</p>
+      </div>
+      <div class="tile">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+        <h4>Geschützte Videos</h4>
+        <p>Videos, die erst nach einer Anmeldung sichtbar sind, lassen sich über die Anmeldung in Ihrem Browser laden.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Preis -->
+<section id="price" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <h2>Jetzt — kostenlos</h2>
+      <p>Early Access und Vorverkauf laufen. Solange das so ist, können Sie VideoLoader herunterladen und alle Funktionen kostenlos nutzen.</p>
+    </div>
+    <div class="plans">
+      <div class="plan main">
+        <span class="tag">Jetzt</span>
+        <h3>Early Access</h3>
+        <div class="price">0 € <small>vorübergehend</small></div>
+        <p class="note">Erste Version, alle Funktionen freigeschaltet.</p>
+        <ul>
+          <li>Programm für Windows</li>
+          <li>Erweiterung für Chrome und Edge</li>
+          <li>Bis 4K, MP3, Playlists</li>
+          <li>Mediathek und eingebauter Player</li>
+          <li>Automatische Updates</li>
+        </ul>
+        <a class="btn js-win" href="https://github.com/sinsline/videoloader-releases/releases/download/v1.3.3/VideoLoader-Setup-1.3.3.exe">Kostenlos herunterladen</a>
+      </div>
+      <div class="plan soon">
+        <h3>Vollversion</h3>
+        <div class="price">Bald</div>
+        <p class="note">Preis und Bedingungen geben wir später bekannt.</p>
+        <ul>
+          <li>Alles aus dem Early Access</li>
+          <li>Neue Funktionen und Websites</li>
+          <li>Support und bevorzugte Fehlerbehebung</li>
+        </ul>
+        <a class="btn" aria-disabled="true">Bald verfügbar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Installation -->
+<section id="install">
+  <div class="wrap">
+    <div class="head">
+      <h2>So installieren Sie es</h2>
+      <p>Ein paar Minuten — und alles ist bereit. Der Download startet direkt auf dieser Seite.</p>
+    </div>
+    <div class="install">
+      <div class="box">
+        <h3><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm0 13 7.5 1.1v-7H3v5.9Zm8.4 1.2L21 21V12.6h-9.6v7.1Zm0-15.4v7.2H21V3l-9.6 1.3Z"/></svg>Programm für Windows</h3>
+        <p>Windows 10 oder 11, 64 Bit · <span class="js-size">167 MB</span></p>
+        <ol class="steps">
+          <li>Klicken Sie auf die Schaltfläche unten — die Datei <code class="js-file">VideoLoader-Setup-1.3.3.exe</code> wird heruntergeladen.</li>
+          <li>Starten Sie sie. Erscheint das blaue Fenster „Der Computer wurde durch Windows geschützt“, klicken Sie auf <b>„Weitere Informationen“</b> und dann auf <b>„Trotzdem ausführen“</b>.</li>
+          <li>Sprache und Ordner wählen → <b>„Installieren“</b>. Die Verknüpfung erscheint auf dem Desktop und im Startmenü.</li>
+        </ol>
+        <div class="hint">Das blaue Fenster zeigt Windows bei allen neuen Programmen ohne kostenpflichtige digitale Signatur — im Early Access ist das normal.</div>
+        <a class="btn js-win" href="https://github.com/sinsline/videoloader-releases/releases/download/v1.3.3/VideoLoader-Setup-1.3.3.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+          Für Windows herunterladen
+        </a>
+      </div>
+
+      <div class="box">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.3M8.97 13.75 4.8 6.6M15.03 13.75 10.9 20.9"/></svg>Browser-Erweiterung</h3>
+        <p>Google Chrome oder Microsoft Edge · <span class="js-extsize">10 MB</span></p>
+        <div class="modes">
+          <div class="mode"><b>Eigenständig</b>Normale und Streaming-Videos von Websites, bis etwa 1,5–2 GB pro Datei.</div>
+          <div class="mode"><b>Mit dem Programm</b>YouTube und 1000+ Websites, beliebige Größe, Dateien landen in der Mediathek.</div>
+        </div>
+        <ol class="steps">
+          <li>Archiv herunterladen und entpacken: Rechtsklick → <b>„Alle extrahieren“</b>.</li>
+          <li>Im Browser die Adresse <code>chrome://extensions</code> öffnen (in Edge <code>edge://extensions</code>) und den <b>„Entwicklermodus“</b> einschalten.</li>
+          <li>Auf <b>„Entpackte Erweiterung laden“</b> klicken und den Ordner <code>VideoLoader-Extension</code> wählen.</li>
+          <li>Wenn das Programm installiert ist: VideoLoader-Symbol im Browser → <b>„Verbinden“</b> → im Programm <b>„Erlauben“</b>.</li>
+        </ol>
+        <a class="btn ghost js-ext" href="https://github.com/sinsline/videoloader-releases/releases/download/v1.3.3/VideoLoader-Extension-1.3.3.zip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+          Erweiterung herunterladen
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Fragen -->
+<section id="faq" class="alt">
+  <div class="wrap">
+    <div class="head"><h2>Häufige Fragen</h2></div>
+    <div class="faq">
+      <details>
+        <summary>Ist das wirklich kostenlos?</summary>
+        <p>Ja. Derzeit läuft der Early Access: Die erste Version ist kostenlos, alle Funktionen sind freigeschaltet. Das gilt vorübergehend — später kommt eine kostenpflichtige Vollversion, deren Preis und Bedingungen wir rechtzeitig bekannt geben.</p>
+      </details>
+      <details>
+        <summary>Warum warnt Windows bei der Installation?</summary>
+        <p>Windows zeigt das blaue Fenster „Der Computer wurde durch Windows geschützt“ bei neuen Programmen ohne kostenpflichtige digitale Signatur. Klicken Sie auf „Weitere Informationen“ → „Trotzdem ausführen“. Das Installationsprogramm kommt direkt von der offiziellen Release-Seite von VideoLoader auf GitHub.</p>
+      </details>
+      <details>
+        <summary>Muss ich zusätzlich etwas installieren?</summary>
+        <p>Nein. Alles, was zum Herunterladen und Umwandeln von Videos nötig ist, steckt schon im Installationsprogramm. Kein Python, kein ffmpeg, keine Kommandozeile.</p>
+      </details>
+      <details>
+        <summary>Von welchen Websites kann ich herunterladen?</summary>
+        <p>YouTube, Instagram, TikTok, Vimeo, Twitch, Dailymotion, SoundCloud, VK und über tausend weitere Websites. Die Browser-Erweiterung findet zusätzlich Videos in eingebetteten Playern — etwa auf Lernplattformen. DRM-geschützte Videos (Netflix und Ähnliches) lassen sich nicht herunterladen.</p>
+      </details>
+      <details>
+        <summary>Wie aktualisiere ich das Programm?</summary>
+        <p>Gar nicht — das macht es selbst. Wenn eine neue Version erscheint, zeigt es links die Karte „Version … ist verfügbar“ mit der Schaltfläche „Neu starten und aktualisieren“.</p>
+      </details>
+      <details>
+        <summary>Warum wird die Erweiterung über den „Entwicklermodus“ installiert?</summary>
+        <p>Im Early Access ist die Erweiterung noch nicht im Chrome Web Store veröffentlicht. Die Installation aus einem Ordner ist der übliche Weg in Chrome und Edge für solche Fälle; die Erweiterung funktioniert genauso.</p>
+      </details>
+      <details>
+        <summary>Gibt es eine Version für Mac oder Linux?</summary>
+        <p>Vorerst nur Windows 10 und 11. Die Erweiterung läuft in Chrome und Edge.</p>
+      </details>
+      <details>
+        <summary>Wo werden die Dateien gespeichert?</summary>
+        <p>Standardmäßig im Ordner „Downloads\VideoLoader“, Musik in „Downloads\VideoLoader\Audio“. Die Ordner lassen sich in den Einstellungen ändern.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="final">
+  <div class="wrap">
+    <img src="../img/icon.png" alt="">
+    <h2>Testen Sie VideoLoader kostenlos</h2>
+    <p>Solange der Early Access läuft — alle Funktionen ohne Bezahlung.</p>
+    <div class="cta">
+      <a class="btn js-win" href="https://github.com/sinsline/videoloader-releases/releases/download/v1.3.3/VideoLoader-Setup-1.3.3.exe">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm0 13 7.5 1.1v-7H3v5.9Zm8.4 1.2L21 21V12.6h-9.6v7.1Zm0-15.4v7.2H21V3l-9.6 1.3Z"/></svg>
+        Für Windows herunterladen
+      </a>
+      <a class="btn ghost js-ext" href="https://github.com/sinsline/videoloader-releases/releases/download/v1.3.3/VideoLoader-Extension-1.3.3.zip">Browser-Erweiterung</a>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 VideoLoader · <span class="js-ver">Version 1.3.3</span> · <a href="https://github.com/sinsline/videoloader-releases/releases">alle Versionen</a></span>
+    <span>Für den privaten Gebrauch. Laden Sie nur Inhalte herunter, zu deren Nutzung Sie berechtigt sind.</span>
+  </div>
+</footer>
+
+<script>
+// Ссылки на скачивание всегда ведут на последнюю версию: берём её из GitHub.
+// Если GitHub не ответил — остаются ссылки, прописанные в странице.
+(function () {
+  var mb = function (b) { return Math.round(b / 1048576) + ' MB'; };
+  var set = function (sel, fn) { document.querySelectorAll(sel).forEach(fn); };
+  fetch('https://api.github.com/repos/sinsline/videoloader-releases/releases/latest')
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+    .then(function (rel) {
+      var assets = rel.assets || [];
+      var exe = assets.find(function (a) { return /\.exe$/i.test(a.name); });
+      var ext = assets.find(function (a) { return /^VideoLoader-Extension.*\.zip$/i.test(a.name); });
+      var ver = String(rel.tag_name || '').replace(/^v/, '');
+      if (ver) set('.js-ver', function (el) { el.textContent = 'Version ' + ver; });
+      if (exe) {
+        set('.js-win', function (el) { el.href = exe.browser_download_url; });
+        set('.js-size', function (el) { el.textContent = mb(exe.size); });
+        set('.js-file', function (el) { el.textContent = exe.name; });
+      }
+      if (ext) {
+        set('.js-ext', function (el) { el.href = ext.browser_download_url; });
+        set('.js-extsize', function (el) { el.textContent = mb(ext.size); });
+      }
+    })
+    .catch(function () {});
+})();
+
+// Подсказка о версии страницы на языке браузера + запоминание выбора
+(function () {
+  var page = 'de', pages = {"ru":"../","de":"../de/","en":"../en/"}, texts = {"ru":{"text":"Эта страница есть на русском языке","go":"Открыть"},"de":{"text":"Diese Seite gibt es auch auf Deutsch","go":"Öffnen"},"en":{"text":"This page is also available in English","go":"Open"}};
+  var KEY = 'vl-lang';
+  document.querySelectorAll('.langs a').forEach(function (a) {
+    a.addEventListener('click', function () { try { localStorage.setItem(KEY, a.dataset.lang); } catch (e) {} });
+  });
+  var chosen = null; try { chosen = localStorage.getItem(KEY); } catch (e) {}
+  if (chosen) return;
+  var want = (navigator.languages || [navigator.language || '']).map(function (l) { return String(l).slice(0, 2).toLowerCase(); })
+    .filter(function (l) { return pages[l]; })[0];
+  if (!want || want === page) return;
+  document.getElementById('suggestText').textContent = texts[want].text;
+  var go = document.getElementById('suggestGo');
+  go.textContent = texts[want].go + ' →'; go.href = pages[want];
+  go.addEventListener('click', function () { try { localStorage.setItem(KEY, want); } catch (e) {} });
+  document.getElementById('suggestClose').addEventListener('click', function () {
+    try { localStorage.setItem(KEY, page); } catch (e) {}
+    document.getElementById('suggest').classList.remove('show');
+  });
+  document.getElementById('suggest').classList.add('show');
+})();
+</script>
+</body>
+</html>

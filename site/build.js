@@ -8,7 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const SITE = 'https://sinsline.github.io/videoloader-releases/';
+const SITE = 'https://videoloader.smart-widget.net/';
 const LANGS = ['ru', 'de', 'en'];
 const NAMES = { ru: 'RU', de: 'DE', en: 'EN' };
 const root = path.join(__dirname, '..');
@@ -56,7 +56,7 @@ async function latest() {
     const vars = {
       ...strings[lang],
       winS1: strings[lang].winS1.replace('%FILE%', `<code class="js-file">${rel.exeName}</code>`),
-      lang, base,
+      lang, base, site: SITE,
       version: rel.version, exeSize: rel.exeSize, extSize: rel.extSize,
       canonical: SITE + dirOf(lang),
       alternates: LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE + dirOf(l)}">`).join('\n') +

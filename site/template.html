@@ -7,7 +7,7 @@
 <meta name="description" content="{{description}}">
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{ogDesc}}">
-<meta property="og:image" content="https://sinsline.github.io/videoloader-releases/img/{{lang}}/poster.jpg">
+<meta property="og:image" content="{{site}}img/{{lang}}/poster.jpg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{{ogLocale}}">
 <link rel="canonical" href="{{canonical}}">
@@ -245,7 +245,7 @@
       <div class="meta">{{os}} · <span class="js-ver">{{ver}} {{version}}</span> · <span class="js-size">{{exeSize}} {{mb}}</span> · {{noReg}}</div>
     </div>
     <div class="video">
-      <video src="{{base}}img/promo-{{lang}}.mp4" poster="{{base}}img/{{lang}}/poster.jpg" controls preload="metadata" playsinline></video>
+      <video src="{{base}}img/promo-{{lang}}.mp4?v={{version}}" poster="{{base}}img/{{lang}}/poster.jpg" controls preload="metadata" playsinline></video>
     </div>
   </div>
   <div class="wrap">
